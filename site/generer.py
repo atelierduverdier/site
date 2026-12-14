@@ -699,29 +699,22 @@ PAGES = [
                   "planches neuves. Code public, LGPL-2.1.",
     },
     {
-        'contenu': 'verdiercam.html',
+        # LA FICHE VERDIERCAM RENVOIE A VERDIERCAM.FR (14/12/2026, Christophe :
+        # « fais pointer la fiche vers verdiercam.fr »). Le logiciel est en vente
+        # sur son propre site depuis le 27/11 ; la fiche d'ici datait d'avant
+        # (« Sortie prochaine »). Son adresse reste vivante pour les liens deja
+        # poses, et repart aussitot : meme recette que l'ancienne tonnelle.
+        # L'ancienne fiche reste dans contenu/verdiercam.html, plus servie.
+        'contenu': 'redirection-verdiercam.html',
         'sortie': 'logiciels/verdiercam.html',
         'partage': CONTENU / 'captures' / 'verdiercam-assiette.png',
-        'titre': "VerdierCAM — du croquis au copeau, sans changer de logiciel",
-        'description': "Logiciel de CAO/FAO pour la défonceuse CNC : croquis "
-                       "contraint, dix-huit familles d'opérations, simulation de "
-                       "la matière et pilotage de la machine dans une seule "
-                       "fenêtre. Linux et Windows. Sortie prochaine.",
+        'titre': "VerdierCAM — sur verdiercam.fr",
+        'description': "VerdierCAM, le logiciel de fraisage de l'atelier, a son "
+                       "propre site : verdiercam.fr.",
         'sous_titre': 'VerdierCAM',
-        'resume': "CAO/FAO pour défonceuse CNC : dessiner, usiner, simuler, "
-                  "piloter. Sortie prochaine.",
-        # Quatre établis côte à côte au large, deux sur tablette, un sur
-        # téléphone ; les familles d'opérations en grille souple, pour que cinq
-        # groupes ne laissent pas un panneau orphelin sur une colonne de deux.
-        'entete_sup': '<style>\n'
-                      '.cols-4{grid-template-columns:repeat(4,1fr)}\n'
-                      '@media(max-width:980px){.cols-4{grid-template-columns:1fr 1fr}}\n'
-                      '@media(max-width:560px){.cols-4{grid-template-columns:1fr}}\n'
-                      '.cols.familles{grid-template-columns:repeat(auto-fit,'
-                      'minmax(min(320px,100%),1fr));margin:26px 0}\n'
-                      '.panel ul{margin:.4em 0 0;padding-left:1.1em}\n'
-                      '.panel li{margin:.3em 0}\n'
-                      '</style>',
+        'resume': "VerdierCAM a son propre site : verdiercam.fr.",
+        'canonique': 'https://verdiercam.fr/',
+        'entete_sup': '<meta http-equiv="refresh" content="0; url=https://verdiercam.fr/">',
     },
     {
         'contenu': 'pupitre-graphtec.html',
@@ -969,7 +962,7 @@ RUBRIQUES = [
 
 # Une redirection n'est pas une destination : elle sert un `meta refresh` et
 # repart. Lui allumer une entrée ferait clignoter le menu au passage.
-SANS_PASTILLE = {'projets/tonnelle-glycine.html'}
+SANS_PASTILLE = {'projets/tonnelle-glycine.html', 'logiciels/verdiercam.html'}
 
 
 def entree_courante(sortie: str) -> tuple:
