@@ -43,6 +43,39 @@
      tu es, pourquoi l'atelier — est laissé en encadré à remplir : ça ne
      s'invente pas à ta place. -->
 
+<!-- LE BANDEAU VERDIERCAM (14/12/2026, Christophe : « sur atelierduverdier.fr il
+     faut mettre un gros lien vers verdierCAM.fr »). Le logiciel est en vente sur
+     son propre site : c'est la première chose qu'on voit, avant le portrait de
+     l'atelier. Fond ardoise dans les deux thèmes, bouton orange de la charte. -->
+<style>
+.bandeau-vcam{padding:0; background:var(--slate); color:#fff; border-bottom:3px solid var(--orange)}
+.bandeau-vcam .wrap{display:flex; align-items:center; gap:22px 30px; flex-wrap:wrap;
+  padding-top:26px; padding-bottom:26px}
+.bandeau-vcam .ci{flex:none; width:58px; height:58px; display:grid; place-items:center;
+  border-radius:12px; background:var(--orange); color:#1d1f23}
+.bandeau-vcam .ci svg{width:32px; height:32px}
+.bandeau-vcam .texte{flex:1 1 26rem; min-width:0}
+.bandeau-vcam .nom{font-size:1.75rem; font-weight:700; letter-spacing:-.01em; line-height:1.15; margin:0}
+.bandeau-vcam .nom span{color:var(--orange)}
+.bandeau-vcam p{margin:.3em 0 0; color:#d3d8df; font-size:1.06rem}
+.bandeau-vcam .btn{flex:none; font-size:1.12rem; padding:.85em 1.5em; text-decoration:none}
+@media(max-width:640px){
+  .bandeau-vcam .wrap{gap:14px 16px}
+  .bandeau-vcam .nom{font-size:1.4rem}
+  .bandeau-vcam .btn{flex:1 1 100%; justify-content:center; text-align:center}
+}
+</style>
+<section class="bandeau-vcam" aria-label="VerdierCAM">
+  <div class="wrap">
+    <span class="ci">{{ico:fraise}}</span>
+    <div class="texte">
+      <p class="nom">VerdierCAM, <span>le logiciel de fraisage de l'atelier</span></p>
+      <p>Dessiner la pièce, calculer les parcours et piloter la fraiseuse, dans une seule fenêtre. Linux et Windows.</p>
+    </div>
+    <a class="btn btn-primary" href="https://verdiercam.fr">Aller sur verdiercam.fr →</a>
+  </div>
+</section>
+
 <div class="hero">
   <div class="wrap">
     <div class="hero-grid">
@@ -91,11 +124,11 @@
         <div class="head">
           <span class="ci">{{ico:fraise}}</span>
           <h3>VerdierCAM</h3>
-          <span class="etat chantier">sortie prochaine</span>
+          <span class="etat public">en vente</span>
         </div>
         <p>
-          La CAO/FAO de la défonceuse, d'un seul tenant : un <b>croquis contraint</b>
-          façon FreeCAD, {{verdiercam.familles}} familles d'opérations — de la poche au
+          La CAO/FAO de la défonceuse, d'un seul tenant : un <b>croquis contraint</b>,
+          {{verdiercam.familles}} familles d'opérations — de la poche au
           relief tiré d'une photo —, la <b>simulation de la matière</b> et le
           <b>pilotage</b> de la machine, dans la même fenêtre.
         </p>
@@ -103,8 +136,8 @@
           Version {{verdiercam.version}} · Linux et Windows · LinuxCNC, GRBL, grblHAL, FluidNC, Mach3/4, MASSO
         </p>
         <div class="liens">
+          <a href="https://verdiercam.fr"><b>verdiercam.fr</b></a>
           <a href="{{RACINE}}logiciels/verdiercam.html">Ce qu'il sait faire</a>
-          <a href="{{RACINE}}logiciels/verdiercam.html#sortie">La sortie</a>
         </div>
       </div>
 

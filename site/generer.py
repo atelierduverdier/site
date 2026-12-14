@@ -256,7 +256,7 @@ VERDIERCAM_GROUPES = [
     ('Découper et évider', ['Profile', 'Pocket', 'Facing', 'Slot', 'Finish']),
     ('Percer et fileter', ['Drill', 'Helical', 'ThreadMill']),
     ('Graver', ['Engrave', 'VCarve', 'Deburr', 'PhotoV', 'Texture']),
-    ('Volumes et reliefs', ['Roughing3D', 'Moulding', 'Revolution']),
+    ('Volumes et reliefs', ['Roughing3D', 'Moulding', 'Revolution', 'AutourDeLAxe']),
     ('Usiner les deux faces', ['Dowels', 'Fence']),
 ]
 
@@ -291,8 +291,12 @@ def faits_verdiercam() -> dict:
 
     noms = dict(re.findall(r'case OperationFamily::(\w+):\s*return "([^"]+)";',
                            corps_fonction('FamilyLabel(')))
-    phrases = dict(re.findall(r'case OperationFamily::(\w+):\s*return "([^"]+)";',
-                              corps_fonction('FamilyTip(')))
+    # Une phrase peut s'écrire en plusieurs morceaux collés ("…" "…"), sur
+    # deux lignes : on recolle les morceaux (Finitions, 14/12/2026).
+    phrases = {f: ''.join(re.findall(r'"([^"]*)"', morceaux))
+               for f, morceaux in re.findall(
+                   r'case OperationFamily::(\w+):\s*return\s+((?:"[^"]*"\s*)+);',
+                   corps_fonction('FamilyTip('))}
     faites = re.findall(r'OperationFamily::(\w+)', corps_fonction('FamilyIsImplemented('))
     if not noms or not faites:
         sys.exit(f"generer : familles illisibles dans {op} — le format a changé ?")
